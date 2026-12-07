@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.proyecto_final.controllers.AdminDashboardController">
+
+    <top>
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="16">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="SISTEMA BANCARIO PANEL ADMINISTRATIVO" styleClass="topbar-title"/>
+                <Label fx:id="lblAdminInfo" text="Administrador" styleClass="topbar-subtitle"/>
+            </VBox>
+            <Button text="Actualizar" onAction="#refrescarPanel" styleClass="btn-secondary"/>
+            <Button text="Cerrar sesión" onAction="#cerrarSesion" styleClass="btn-secondary"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="16">
+            <padding>
+                <Insets top="18" right="22" bottom="18" left="22"/>
+            </padding>
+
+            <VBox spacing="10" styleClass="card">
+                <Label text="REGISTRAR DEPÓSITO A CLIENTE" styleClass="section-title"/>
+                <HBox spacing="10">
+                    <TextField fx:id="txtAdmIdUsuario" promptText="ID Usuario" prefWidth="140"/>
+                    <TextField fx:id="txtAdmMonto" promptText="Monto" prefWidth="150"/>
+                    <ComboBox fx:id="cmbAdmMetodo" prefWidth="160"/>
+                    <TextField fx:id="txtAdmReferencia" promptText="Referencia" HBox.hgrow="ALWAYS"/>
+                    <Button text="APLICAR DEPÓSITO" onAction="#registrarDepositoAdmin" styleClass="btn-primary"/>
+                </HBox>
+                <Label fx:id="lblAdminEstado" wrapText="true" style="-fx-font-weight: bold;"/>
+            </VBox>
+
+            <HBox spacing="16" VBox.vgrow="ALWAYS">
+                <VBox spacing="8" styleClass="card" HBox.hgrow="ALWAYS">
+                    <Label text="USUARIOS REGISTRADOS" styleClass="section-title"/>
+                    <TableView fx:id="tblUsuarios" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colUsrId" text="ID" prefWidth="55"/>
+                            <TableColumn fx:id="colUsrNombre" text="Nombre" prefWidth="150"/>
+                            <TableColumn fx:id="colUsrCorreo" text="Correo" prefWidth="170"/>
+                            <TableColumn fx:id="colUsrTelefono" text="Teléfono" prefWidth="110"/>
+                            <TableColumn fx:id="colUsrDireccion" text="Dirección" prefWidth="160"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <VBox spacing="8" styleClass="card" HBox.hgrow="ALWAYS">
+                    <Label text="TODOS LOS DEPÓSITOS" styleClass="section-title"/>
+                    <TableView fx:id="tblAdminDepositos" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colAdmDepId" text="ID" prefWidth="55"/>
+                            <TableColumn fx:id="colAdmDepUsuario" text="ID Usr" prefWidth="65"/>
+                            <TableColumn fx:id="colAdmDepFecha" text="Fecha" prefWidth="130"/>
+                            <TableColumn fx:id="colAdmDepMetodo" text="Método" prefWidth="105"/>
+                            <TableColumn fx:id="colAdmDepMonto" text="Monto" prefWidth="95"/>
+                            <TableColumn fx:id="colAdmDepEstado" text="Estado" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

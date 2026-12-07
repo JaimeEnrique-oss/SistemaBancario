@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.proyecto_final.controllers.LoginController">
+
+    <top>
+        <VBox styleClass="topbar">
+            <Label text="SISTEMA BANCARIO" styleClass="topbar-title"/>
+            <Label text="Acceso de Clientes, Administradores y Apertura de Cuenta" styleClass="topbar-subtitle"/>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="24" alignment="CENTER">
+            <padding>
+                <Insets top="28" right="28" bottom="28" left="28"/>
+            </padding>
+
+            <!-- Login -->
+            <VBox spacing="12" prefWidth="420" styleClass="card">
+                <Label text="INICIAR SESIÓN" styleClass="section-title"/>
+                <TextField fx:id="txtLoginCorreo" promptText="Correo electrónico"/>
+                <PasswordField fx:id="txtLoginPassword" promptText="Contraseña"/>
+                <ComboBox fx:id="cmbRol" maxWidth="Infinity"/>
+                <Button text="ENTRAR" onAction="#handleLogin" maxWidth="Infinity" styleClass="btn-primary"/>
+                <Label fx:id="lblLoginEstado" wrapText="true" style="-fx-text-fill: #dc2626;"/>
+            </VBox>
+
+            <!-- Registro -->
+            <VBox spacing="10" prefWidth="460" styleClass="card">
+                <Label text="REGISTRO DE USUARIO Y CUENTA" styleClass="section-title"/>
+                <HBox spacing="10">
+                    <TextField fx:id="txtRegNombre" promptText="Nombre" HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="txtRegApellido" promptText="Apellido" HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <TextField fx:id="txtRegCorreo" promptText="Correo electrónico"/>
+                <TextField fx:id="txtRegTelefono" promptText="Teléfono"/>
+                <PasswordField fx:id="txtRegPassword" promptText="Contraseña"/>
+                <TextField fx:id="txtRegDireccion" promptText="Dirección"/>
+                <ComboBox fx:id="cmbTipoCuenta" maxWidth="Infinity"/>
+                <Button text="REGISTRAR USUARIO" onAction="#handleRegistro" maxWidth="Infinity" styleClass="btn-secondary"/>
+                <Label fx:id="lblRegEstado" wrapText="true"/>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

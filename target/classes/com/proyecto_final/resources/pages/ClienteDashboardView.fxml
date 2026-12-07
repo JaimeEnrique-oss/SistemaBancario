@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.proyecto_final.controllers.ClienteDashboardController">
+
+    <top>
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="16">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="SISTEMA BANCARIO PANEL DE CLIENTE" styleClass="topbar-title"/>
+                <Label fx:id="lblTitular" text="Cliente" styleClass="topbar-subtitle"/>
+            </VBox>
+            <Button text="Actualizar" onAction="#refrescarDatos" styleClass="btn-secondary"/>
+            <Button text="Cerrar sesión" onAction="#cerrarSesion" styleClass="btn-secondary"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="16">
+            <padding>
+                <Insets top="18" right="22" bottom="18" left="22"/>
+            </padding>
+
+            <!-- Resumen de cuenta -->
+            <HBox spacing="24" styleClass="card" alignment="CENTER_LEFT">
+                <VBox spacing="4">
+                    <Label text="NÚMERO DE CUENTA" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                    <Label fx:id="lblNumeroCuenta" text="-" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="TIPO DE CUENTA" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                    <Label fx:id="lblTipoCuenta" text="-" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="SALDO DISPONIBLE" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                    <Label fx:id="lblSaldo" text="0.00" styleClass="balance-label"/>
+                </VBox>
+            </HBox>
+
+            <Label fx:id="lblEstadoOperacion" wrapText="true" style="-fx-font-weight: bold;"/>
+
+            <!-- Operaciones: Depósito y Transferencia -->
+            <HBox spacing="16">
+                <VBox spacing="10" styleClass="card" HBox.hgrow="ALWAYS">
+                    <Label text="REALIZAR DEPÓSITO" styleClass="section-title"/>
+                    <TextField fx:id="txtDepMonto" promptText="Monto (ej. 500.00)"/>
+                    <ComboBox fx:id="cmbDepMetodo" maxWidth="Infinity"/>
+                    <TextField fx:id="txtDepReferencia" promptText="Referencia (opcional)"/>
+                    <Button text="DEPOSITAR" onAction="#abrirDeposito" maxWidth="Infinity" styleClass="btn-primary"/>
+                </VBox>
+
+                <VBox spacing="8" styleClass="card" HBox.hgrow="ALWAYS">
+                    <Label text="REALIZAR TRANSFERENCIA" styleClass="section-title"/>
+                    <TextField fx:id="txtTrDestino" promptText="Número de cuenta destino"/>
+                    <TextField fx:id="txtTrMonto" promptText="Monto a transferir"/>
+                    <TextField fx:id="txtTrConcepto" promptText="Concepto"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <TextField fx:id="txtTrCodigo" promptText="Código 6 dígitos" HBox.hgrow="ALWAYS"/>
+                        <Button text="Generar código" onAction="#generarCodigoTransferencia" styleClass="btn-secondary"/>
+                    </HBox>
+                    <Label fx:id="lblCodigoGenerado" style="-fx-font-size: 12px; -fx-text-fill: #1d4ed8;"/>
+                    <Button text="TRANSFERIR" onAction="#abrirTransferencia" maxWidth="Infinity" styleClass="btn-primary"/>
+                </VBox>
+            </HBox>
+
+            <!-- Historial -->
+            <HBox spacing="16" VBox.vgrow="ALWAYS">
+                <VBox spacing="8" styleClass="card" HBox.hgrow="ALWAYS">
+                    <Label text="HISTORIAL DE DEPÓSITOS" styleClass="section-title"/>
+                    <TableView fx:id="tblDepositos" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colDepFecha" text="Fecha" prefWidth="130"/>
+                            <TableColumn fx:id="colDepMetodo" text="Método" prefWidth="100"/>
+                            <TableColumn fx:id="colDepReferencia" text="Referencia" prefWidth="120"/>
+                            <TableColumn fx:id="colDepMonto" text="Monto" prefWidth="95"/>
+                            <TableColumn fx:id="colDepEstado" text="Estado" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <VBox spacing="8" styleClass="card" HBox.hgrow="ALWAYS">
+                    <Label text="HISTORIAL DE TRANSFERENCIAS" styleClass="section-title"/>
+                    <TableView fx:id="tblTransferencias" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colTrFecha" text="Fecha" prefWidth="125"/>
+                            <TableColumn fx:id="colTrOrigen" text="Origen" prefWidth="105"/>
+                            <TableColumn fx:id="colTrDestino" text="Destino" prefWidth="105"/>
+                            <TableColumn fx:id="colTrConcepto" text="Concepto" prefWidth="120"/>
+                            <TableColumn fx:id="colTrMonto" text="Monto" prefWidth="90"/>
+                            <TableColumn fx:id="colTrEstado" text="Estado" prefWidth="95"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
